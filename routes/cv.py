@@ -12,9 +12,12 @@ from models import db, CV
 
 cv = Blueprint("cv", __name__)
 
-UPLOAD_DIR = os.path.join("static", "uploads")
-os.makedirs(UPLOAD_DIR, exist_ok=True)
+if os.environ.get("VERCEL"):
+    UPLOAD_DIR = "/tmp/cv-maker-uploads"
+else:
+    UPLOAD_DIR = os.path.join("static", "uploads")
 
+os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 DEFAULT_DATA = {
     "personal": {
