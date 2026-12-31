@@ -1,0 +1,702 @@
+
+/* =========================================
+   CV MAKER — PREMIUM GLOBAL DESIGN
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #7052c8;
+    --primary-dark: #573ba9;
+    --navy: #25283b;
+    --text: #263247;
+    --muted: #788294;
+    --border: #e5e8ef;
+    --background: #f5f7fb;
+    --white: #ffffff;
+    --sidebar: #edf0f4;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    background: var(--navy);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: #c4b5fd;
+}
+
+main {
+    min-height: 85vh;
+}
+
+/* =========================================
+   HOME PAGE
+========================================= */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #f5f7fb, #eef0ff);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.tagline {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    color: var(--navy);
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #7956d8;
+}
+
+.description {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #687386;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 15px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   LOGIN / SIGNUP
+========================================= */
+
+.auth-container {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: var(--background);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+.auth-card h1 {
+    font-size: 28px;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.auth-card > p {
+    color: var(--muted);
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+.auth-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #34394b;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #dce1eb;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(121, 86, 216, 0.1);
+}
+
+.auth-card button {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.error-message {
+    color: #dc2626;
+    background: #fee2e2;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.success-message {
+    color: #15803d;
+    background: #dcfce7;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.dashboard {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 30px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 35px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-header h1 {
+    font-size: 30px;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.dashboard-header p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.dashboard-content {
+    margin-top: 45px;
+}
+
+.dashboard-content h2 {
+    font-size: 23px;
+    margin-bottom: 25px;
+    color: var(--navy);
+}
+
+.empty-state {
+    background: white;
+    border: 1px dashed #c9cce0;
+    border-radius: 14px;
+    padding: 55px 25px;
+    text-align: center;
+}
+
+.empty-state h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: var(--navy);
+}
+
+.empty-state p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   CV EDITOR PAGE
+========================================= */
+
+.cv-editor {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 35px 25px;
+}
+
+.cv-editor h1 {
+    color: var(--navy);
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.cv-editor p {
+    color: var(--muted);
+}
+
+/* Editor panels */
+
+.editor-panel,
+.editor-card,
+.form-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(30, 40, 60, 0.04);
+}
+
+/* Section headings */
+
+.section-head {
+    background: #f8f9fc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 17px;
+    color: var(--navy);
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.section-head:hover {
+    background: #f0edfb;
+    border-color: #c9bdf0;
+}
+
+.section-body {
+    display: block;
+}
+
+/* Form fields */
+
+.section-body input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+.section-body textarea,
+.section-body select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #dce1e9;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.section-body input:focus,
+.section-body textarea:focus,
+.section-body select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(112, 82, 200, 0.10);
+}
+
+.section-body textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.section-body input[type="radio"],
+.section-body input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* Buttons */
+
+button {
+    font-family: inherit;
+}
+
+button,
+.primary-btn {
+    transition: 0.2s ease;
+}
+
+button:hover {
+    filter: brightness(0.96);
+}
+
+/* =========================================
+   PREMIUM CV PREVIEW
+========================================= */
+
+.cv-page,
+.cv-preview {
+    width: 100%;
+    max-width: 850px;
+    min-height: 1100px;
+    margin: 20px auto;
+    background: white;
+    color: #303b4b;
+    box-shadow: 0 8px 30px rgba(25, 35, 55, 0.12);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Two-column CV */
+
+.cv-layout {
+    display: grid !important;
+    grid-template-columns: 32% 68%;
+    width: 100%;
+    min-height: 1100px;
+    background: white;
+}
+
+/* Left sidebar */
+
+.cv-sidebar {
+    background: var(--sidebar);
+    padding: 35px 25px;
+    color: #303b4b;
+}
+
+.cv-sidebar h2,
+.cv-sidebar h3 {
+    color: #29384d;
+}
+
+.cv-sidebar h2 {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding-bottom: 9px;
+    margin: 25px 0 14px;
+    border-bottom: 1px solid #cbd2dc;
+}
+
+/* Profile photo */
+
+.cv-profile-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.cv-profile-header img {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    margin-bottom: 15px;
+}
+
+.cv-profile-header.no-photo {
+    padding-top: 5px;
+}
+
+.cv-profile-header h1 {
+    color: #29384d;
+    font-size: 23px;
+    line-height: 1.3;
+    margin-bottom: 7px;
+}
+
+.cv-profile-header p {
+    color: #657286;
+    font-size: 13px;
+}
+
+/* Contact information */
+
+.cv-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 12px;
+    color: #4b596c;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.cv-contact-item span:first-child {
+    color: #647b9a;
+    min-width: 17px;
+}
+
+/* Skills and sidebar lists */
+
+.cv-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cv-sidebar li {
+    position: relative;
+    padding-left: 14px;
+    margin-bottom: 9px;
+    font-size: 13px;
+    color: #4b596c;
+}
+
+.cv-sidebar li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 5px;
+    height: 5px;
+    background: #7186a3;
+    border-radius: 50%;
+}
+
+/* Right main column */
+
+.cv-main {
+    padding: 48px 38px;
+    background: white;
+    color: #374151;
+}
+
+.cv-main h2 {
+    color: #30445e;
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-bottom: 9px;
+    margin: 25px 0 15px;
+    border-bottom: 2px solid #aab8ca;
+}
+
+.cv-main h2:first-child {
+    margin-top: 0;
+}
+
+.cv-main p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #515d6d;
+}
+
+/* Experience / education / project entries */
+
+.cv-item {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e8ed;
+}
+
+.cv-item:last-child {
+    border-bottom: none;
+}
+
+.cv-item h3 {
+    color: #29384d;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.cv-item h4 {
+    color: #65758b;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.cv-item p {
+    margin-top: 5px;
+}
+
+/* Old simple CV preview compatibility */
+
+.cv-preview {
+    padding: 55px;
+}
+
+.cv-preview h1 {
+    color: #263b5a;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.cv-preview h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.cv-preview h2 {
+    color: #263b5a;
+    font-size: 19px;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 8px;
+    margin-top: 30px;
+}
+
+.cv-preview p {
+    line-height: 1.8;
+    color: #4b5563;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+    .cv-layout {
+        grid-template-columns: 35% 65%;
+    }
+
+    .cv-sidebar {
+        padding: 25px 18px;
+    }
+
+    .cv-main {
+        padding: 30px 23px;
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .dashboard {
+        padding: 30px 15px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-header h1 {
+        font-size: 25px;
+    }
+
+    .cv-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cv-sidebar {
+        padding: 25px;
+    }
+
+    .cv-main {
+        padding: 25px;
+    }
+
+    .cv-page,
+    .cv-preview {
+        min-height: auto;
+    }
+}
+
+/* =========================================
+   PRINT
+========================================= */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .navbar,
+    .dashboard-header,
+    .cv-editor,
+    button {
+        display: none !important;
+    }
+
+    .cv-page,
+    .cv-preview {
+        width: 210mm;
+        min-height: 297mm;
+        max-width: none;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .cv-layout {
+        min-height: 297mm;
+    }
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+}

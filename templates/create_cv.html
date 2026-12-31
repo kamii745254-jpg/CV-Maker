@@ -1,0 +1,821 @@
+
+{% extends "base.html" %}
+{% block title %}Premium CV Editor | CV Maker{% endblock %}
+
+{% block content %}
+
+<style>
+.editor-wrap {
+    display:grid;
+    grid-template-columns:minmax(380px,.9fr) minmax(500px,1.1fr);
+    gap:24px;
+    padding:25px;
+    max-width:1600px;
+    margin:auto;
+    background:#f3f4f6;
+}
+.editor-panel {
+    background:white;
+    padding:24px;
+    border-radius:12px;
+    max-height:90vh;
+    overflow-y:auto;
+    box-shadow:0 3px 15px rgba(0,0,0,.05);
+}
+.editor-panel h2 {
+    font-size:26px;
+    color:#263b5a;
+    margin-bottom:18px;
+}
+.section {
+    border:1px solid #dce1e8;
+    border-radius:8px;
+    margin:14px 0;
+    overflow:hidden;
+}
+.section-head {
+    background:#f5f6f8;
+    padding:15px;
+    cursor:pointer;
+    font-weight:700;
+    color:#263b5a;
+    display:flex;
+    justify-content:space-between;
+}
+.section-body { padding:16px; }
+.section-body input:not([type=radio]):not([type=file]),
+.section-body textarea {
+    width:100%;
+    padding:11px;
+    border:1px solid #d8dde5;
+    border-radius:6px;
+    margin-bottom:10px;
+    font-size:14px;
+}
+.section-body input:focus,
+.section-body textarea:focus {
+    outline:none;
+    border-color:#45658a;
+}
+.section-body input[type=radio] {
+    width:auto;
+    margin-right:5px;
+    accent-color:#6042bd;
+}
+.section-body label {
+    display:inline-block;
+    margin-bottom:12px;
+}
+.entry {
+    background:#f8f9fb;
+    padding:14px;
+    border:1px solid #e0e4ea;
+    border-radius:8px;
+    margin-bottom:12px;
+}
+.btn {
+    background:#405f82;
+    color:white;
+    padding:10px 17px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin:5px 3px;
+}
+.btn:hover { background:#304967; }
+.btn.remove { background:#b94b50; }
+.btn.purple { background:#6042bd; }
+.custom-options {
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-bottom:15px;
+}
+.custom-options button {
+    background:white;
+    color:#405f82;
+    border:1px solid #9aa9ba;
+    border-radius:6px;
+    padding:9px 12px;
+    cursor:pointer;
+}
+.custom-options button:hover {
+    background:#edf1f7;
+}
+.custom-entry {
+    border:1px solid #d9dfe8;
+    padding:13px;
+    border-radius:8px;
+    margin-bottom:12px;
+    background:#fafbfc;
+}
+.custom-entry input,
+.custom-entry textarea {
+    width:100%;
+    padding:10px;
+    border:1px solid #d8dde5;
+    border-radius:6px;
+    margin-bottom:9px;
+}
+.preview-panel {
+    background:#e9ebef;
+    padding:20px;
+    max-height:90vh;
+    overflow-y:auto;
+}
+.cv-page {
+    width:100%;
+    max-width:794px;
+    min-height:1123px;
+    background:white;
+    margin:auto;
+    box-shadow:0 3px 15px rgba(0,0,0,.12);
+}
+.cv-layout {
+    display:grid;
+    grid-template-columns:32% 68%;
+    min-height:1123px;
+}
+.cv-sidebar {
+    background:#f0f1f3;
+    color:#35465b;
+    padding:25px 18px;
+    border-right:1px solid #d9dde3;
+}
+.cv-profile-header {
+    background:#405f82;
+    color:white;
+    margin:-25px -18px 20px;
+    padding:28px 12px;
+    text-align:center;
+}
+.cv-profile-header img {
+    width:115px;
+    height:115px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid white;
+    margin-top:15px;
+}
+.cv-profile-header h1 {
+    font-size:21px;
+    margin-top:8px;
+}
+.cv-profile-header p { color:white; }
+.cv-sidebar h2 {
+    font-size:16px;
+    color:#405f82;
+    border-bottom:1px solid #b9c2cd;
+    padding-bottom:7px;
+    margin:22px 0 12px;
+}
+.cv-sidebar p,
+.cv-sidebar li {
+    font-size:12px;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+}
+.cv-sidebar ul { padding-left:18px; }
+.cv-contact-item {
+    margin-bottom:10px;
+    display:flex;
+    gap:8px;
+}
+.cv-icon {
+    color:#405f82;
+    min-width:17px;
+    font-weight:bold;
+}
+.cv-main { padding:35px 28px; }
+.cv-main h2 {
+    font-size:18px;
+    color:#405f82;
+    border-bottom:1px solid #b9c2cd;
+    padding-bottom:8px;
+    margin:25px 0 15px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+.cv-main h3 {
+    font-size:14px;
+    color:#303b4b;
+    margin-bottom:4px;
+}
+.cv-main p {
+    font-size:12px;
+    line-height:1.7;
+    color:#4b5563;
+    overflow-wrap:anywhere;
+    white-space:pre-wrap;
+}
+.cv-item {
+    margin-bottom:17px;
+    padding-bottom:12px;
+    border-bottom:1px solid #e0e3e8;
+}
+.cv-item:last-child { border-bottom:none; }
+.cv-date {
+    font-size:11px;
+    color:#64748b;
+    margin:4px 0;
+}
+
+/* Without-picture layout */
+.cv-layout.no-picture {
+    display:block;
+}
+.cv-layout.no-picture .cv-sidebar {
+    background:white;
+    border-right:none;
+    padding:35px 45px 10px;
+}
+.cv-layout.no-picture .cv-profile-header {
+    background:white;
+    color:#263b5a;
+    text-align:left;
+    margin:0;
+    padding:0 0 20px;
+    border-bottom:2px solid #405f82;
+}
+.cv-layout.no-picture .cv-profile-header h1 {
+    color:#263b5a;
+    font-size:28px;
+}
+.cv-layout.no-picture .cv-profile-header p {
+    color:#60738a;
+}
+.cv-layout.no-picture .profile-placeholder {
+    display:inline-block;
+    color:#405f82;
+    border:1px solid #aab8ca;
+    padding:5px 12px;
+    font-size:11px;
+    letter-spacing:2px;
+    margin-bottom:10px;
+}
+.cv-layout.no-picture .cv-sidebar h2 {
+    margin-top:15px;
+}
+.cv-layout.no-picture .cv-sidebar ul {
+    columns:2;
+}
+.cv-layout.no-picture .cv-main {
+    padding:10px 45px 40px;
+}
+.cv-layout.no-picture .cv-main h2:first-child {
+    margin-top:15px;
+}
+
+@media(max-width:1000px) {
+    .editor-wrap { grid-template-columns:1fr; }
+}
+@media(max-width:650px) {
+    .editor-wrap { padding:10px; }
+    .editor-panel { padding:15px; }
+    .cv-layout { grid-template-columns:1fr; }
+    .cv-sidebar { padding:25px; }
+    .cv-main { padding:25px; }
+    .cv-layout.no-picture .cv-sidebar,
+    .cv-layout.no-picture .cv-main { padding:25px; }
+}
+@media print {
+    .navbar,.editor-panel { display:none !important; }
+    .editor-wrap { display:block;padding:0; }
+    .preview-panel { padding:0;background:white;overflow:visible; }
+    .cv-page { box-shadow:none; }
+    @page { size:A4;margin:0; }
+}
+</style>
+
+<div class="editor-wrap">
+    <div class="editor-panel">
+        <h2>Professional CV Editor</h2>
+        <p style="color:#718096;margin-bottom:18px">
+            Build your professional resume with live preview.
+        </p>
+
+        <div class="section">
+            <div class="section-head">Profile Photo <span>⌄</span></div>
+            <div class="section-body">
+                <label>
+                    <input type="radio" name="photoMode" value="with">
+                    With Picture
+                </label>
+                <label style="margin-left:15px">
+                    <input type="radio" name="photoMode" value="without">
+                    Without Picture
+                </label>
+                <input type="file" id="photoInput" accept="image/*">
+                <button class="btn" type="button" id="removePhoto">Remove Photo</button>
+            </div>
+        </div>
+
+        <div id="sections"></div>
+
+        <div class="section">
+            <div class="section-head">Custom Sections <span>⌄</span></div>
+            <div class="section-body">
+                <p style="margin-bottom:12px;color:#64748b">
+                    Add any section you want to your CV.
+                </p>
+
+                <div class="custom-options">
+                    <button type="button" onclick="addCustomSection('Profile')">+ Profile</button>
+                    <button type="button" onclick="addCustomSection('Internships')">+ Internships</button>
+                    <button type="button" onclick="addCustomSection('Extracurricular Activities')">+ Extracurricular Activities</button>
+                    <button type="button" onclick="addCustomSection('References')">+ References</button>
+                    <button type="button" onclick="addCustomSection('Qualities')">+ Qualities</button>
+                    <button type="button" onclick="addCustomSection('Signature')">+ Signature</button>
+                    <button type="button" onclick="addCustomSection('Achievements')">+ Achievements</button>
+                    <button type="button" onclick="addCustomSection('Awards')">+ Awards</button>
+                </div>
+
+                <button class="btn purple" type="button" onclick="addCustomSection('')">
+                    + Create Your Own Section
+                </button>
+
+                <div id="customList" style="margin-top:15px"></div>
+            </div>
+        </div>
+
+        <button class="btn purple" type="button" id="saveBtn">Save CV</button>
+        <span id="status"></span>
+    </div>
+
+    <div class="preview-panel">
+        <div class="cv-page" id="preview"></div>
+    </div>
+</div>
+
+<script>
+const CV_ID = {{ cv.id if cv else 'null' }};
+const INITIAL = {{ data|tojson }};
+
+const data = INITIAL || {};
+
+data.personal = data.personal || {};
+data.experience = Array.isArray(data.experience) ? data.experience : [];
+data.education = Array.isArray(data.education) ? data.education : [];
+data.skills = Array.isArray(data.skills) ? data.skills : [];
+data.languages = Array.isArray(data.languages) ? data.languages : [];
+data.certificates = Array.isArray(data.certificates) ? data.certificates : [];
+data.projects = Array.isArray(data.projects) ? data.projects : [];
+data.hobbies = Array.isArray(data.hobbies) ? data.hobbies : [];
+data.custom_sections = Array.isArray(data.custom_sections) ? data.custom_sections : [];
+
+data.photo_mode = data.photo_mode || (data.personal.photo ? 'with' : 'without');
+
+const $ = id => document.getElementById(id);
+
+function esc(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    })[char]);
+}
+
+function section(title, content) {
+    return `
+        <div class="section">
+            <div class="section-head">${title}<span>⌄</span></div>
+            <div class="section-body">${content}</div>
+        </div>
+    `;
+}
+
+function renderEditor() {
+    const p = data.personal;
+    let html = '';
+
+    html += section('Personal Information', `
+        <input data-personal="first_name" value="${esc(p.first_name)}" placeholder="First Name">
+        <input data-personal="last_name" value="${esc(p.last_name)}" placeholder="Last Name">
+        <input data-personal="job_title" value="${esc(p.job_title)}" placeholder="Professional Title">
+        <input data-personal="email" value="${esc(p.email)}" placeholder="Email">
+        <input data-personal="phone" value="${esc(p.phone)}" placeholder="Phone">
+        <input data-personal="address" value="${esc(p.address)}" placeholder="Address">
+        <input data-personal="city" value="${esc(p.city)}" placeholder="City">
+        <input data-personal="postal" value="${esc(p.postal)}" placeholder="Postal Code">
+        <input data-personal="website" value="${esc(p.website)}" placeholder="Website">
+        <input data-personal="linkedin" value="${esc(p.linkedin)}" placeholder="LinkedIn Profile">
+    `);
+
+    html += section('Professional Summary', `
+        <textarea id="summaryInput" rows="5" placeholder="Write your professional summary">${esc(data.summary)}</textarea>
+    `);
+
+    html += section('Work Experience', `
+        <div id="expList"></div>
+        <button class="btn" type="button" onclick="addEntry('experience')">+ Add Experience</button>
+    `);
+
+    html += section('Education', `
+        <div id="eduList"></div>
+        <button class="btn" type="button" onclick="addEntry('education')">+ Add Education</button>
+    `);
+
+    html += section('Skills', `
+        <textarea id="skillsInput" rows="4" placeholder="Enter skills separated by commas">${esc(data.skills.join(', '))}</textarea>
+    `);
+
+    html += section('Languages', `
+        <div id="langList"></div>
+        <button class="btn" type="button" onclick="addEntry('languages')">+ Add Language</button>
+    `);
+
+    html += section('Certificates', `
+        <div id="certList"></div>
+        <button class="btn" type="button" onclick="addEntry('certificates')">+ Add Certificate</button>
+    `);
+
+    html += section('Projects', `
+        <div id="projList"></div>
+        <button class="btn" type="button" onclick="addEntry('projects')">+ Add Project</button>
+    `);
+
+    html += section('Hobbies', `
+        <textarea id="hobbiesInput" rows="3" placeholder="Enter hobbies separated by commas">${esc(data.hobbies.join(', '))}</textarea>
+    `);
+
+    $('sections').innerHTML = html;
+
+    $('sections').querySelectorAll('.section-head').forEach(head => {
+        head.addEventListener('click', () => {
+            const body = head.nextElementSibling;
+            body.hidden = !body.hidden;
+        });
+    });
+
+    document.querySelectorAll('[data-personal]').forEach(input => {
+        input.addEventListener('input', e => {
+            data.personal[e.target.dataset.personal] = e.target.value;
+            updatePreview();
+        });
+    });
+
+    $('summaryInput').addEventListener('input', e => {
+        data.summary = e.target.value;
+        updatePreview();
+    });
+
+    $('skillsInput').addEventListener('input', e => {
+        data.skills = e.target.value.split(',').map(x => x.trim()).filter(Boolean);
+        updatePreview();
+    });
+
+    $('hobbiesInput').addEventListener('input', e => {
+        data.hobbies = e.target.value.split(',').map(x => x.trim()).filter(Boolean);
+        updatePreview();
+    });
+
+    renderLists();
+    renderCustomSections();
+    document.querySelector(`[name="photoMode"][value="${data.photo_mode}"]`).checked = true;
+    updatePreview();
+}
+
+function renderLists() {
+    const configs = [
+        {key:'experience',id:'expList',fields:['title','company','start','end','description']},
+        {key:'education',id:'eduList',fields:['degree','school','start','end','description']},
+        {key:'languages',id:'langList',fields:['name','level']},
+        {key:'certificates',id:'certList',fields:['name','issuer','date']},
+        {key:'projects',id:'projList',fields:['name','description','link']}
+    ];
+
+    configs.forEach(config => {
+        $(config.id).innerHTML = data[config.key].map((item,index) => `
+            <div class="entry">
+                ${config.fields.map(field => {
+                    if(field === 'description') {
+                        return `<textarea data-list="${config.key}" data-index="${index}" data-field="${field}" placeholder="${field}">${esc(item[field])}</textarea>`;
+                    }
+                    return `<input data-list="${config.key}" data-index="${index}" data-field="${field}" value="${esc(item[field])}" placeholder="${field}">`;
+                }).join('')}
+                <button class="btn remove" type="button" onclick="removeEntry('${config.key}',${index})">Remove</button>
+            </div>
+        `).join('');
+    });
+
+    document.querySelectorAll('[data-list]').forEach(input => {
+        input.addEventListener('input', e => {
+            const key = e.target.dataset.list;
+            const index = Number(e.target.dataset.index);
+            const field = e.target.dataset.field;
+            data[key][index][field] = e.target.value;
+            updatePreview();
+        });
+    });
+}
+
+function addEntry(key) {
+    const defaults = {
+        experience:{title:'',company:'',start:'',end:'',description:''},
+        education:{degree:'',school:'',start:'',end:'',description:''},
+        languages:{name:'',level:''},
+        certificates:{name:'',issuer:'',date:''},
+        projects:{name:'',description:'',link:''}
+    };
+    data[key].push({...defaults[key]});
+    renderLists();
+    updatePreview();
+}
+
+function removeEntry(key,index) {
+    data[key].splice(index,1);
+    renderLists();
+    updatePreview();
+}
+
+/* CUSTOM SECTION FUNCTIONS */
+
+function addCustomSection(title) {
+    data.custom_sections.push({
+        title: title || 'My Custom Section',
+        content: ''
+    });
+    renderCustomSections();
+    updatePreview();
+}
+
+function renderCustomSections() {
+    const list = $('customList');
+
+    if(!data.custom_sections.length) {
+        list.innerHTML = '<p style="color:#8993a2;font-size:13px">No custom sections added yet.</p>';
+        return;
+    }
+
+    list.innerHTML = data.custom_sections.map((item,index) => `
+        <div class="custom-entry">
+            <input
+                data-custom-title="${index}"
+                value="${esc(item.title)}"
+                placeholder="Section title"
+            >
+            <textarea
+                data-custom-content="${index}"
+                rows="4"
+                placeholder="Write your section content here..."
+            >${esc(item.content)}</textarea>
+            <button class="btn remove" type="button" onclick="removeCustomSection(${index})">
+                Delete Section
+            </button>
+        </div>
+    `).join('');
+
+    list.querySelectorAll('[data-custom-title]').forEach(input => {
+        input.addEventListener('input', e => {
+            const index = Number(e.target.dataset.customTitle);
+            data.custom_sections[index].title = e.target.value;
+            updatePreview();
+        });
+    });
+
+    list.querySelectorAll('[data-custom-content]').forEach(input => {
+        input.addEventListener('input', e => {
+            const index = Number(e.target.dataset.customContent);
+            data.custom_sections[index].content = e.target.value;
+            updatePreview();
+        });
+    });
+}
+
+function removeCustomSection(index) {
+    data.custom_sections.splice(index,1);
+    renderCustomSections();
+    updatePreview();
+}
+
+/* LIVE CV PREVIEW */
+
+function updatePreview() {
+    const p = data.personal;
+    const fullName = `${p.first_name || ''} ${p.last_name || ''}`.trim();
+    const withPhoto = data.photo_mode === 'with' && p.photo;
+
+    let sidebar = '';
+
+    if(withPhoto) {
+        sidebar += `
+            <div class="cv-profile-header">
+                <h1>${esc(fullName || 'Your Name')}</h1>
+                <img src="${esc(p.photo)}" alt="Profile Photo">
+                <p>${esc(p.job_title)}</p>
+            </div>
+        `;
+    } else {
+
+        sidebar += `
+            <div class="cv-profile-header">
+               
+                <h1>${esc(fullName || 'Your Name')}</h1>
+                <p>${esc(p.job_title)}</p>
+            </div>
+        `;
+    }
+
+    const contacts = [
+        ['✉',p.email],['☎',p.phone],
+        ['⌂',[p.address,p.city,p.postal].filter(Boolean).join(', ')],
+        ['↗',p.website],['in',p.linkedin]
+    ];
+
+    sidebar += '<h2>CONTACT</h2>';
+
+    contacts.forEach(([icon,value]) => {
+        if(value) {
+            sidebar += `
+                <div class="cv-contact-item">
+                    <span class="cv-icon">${icon}</span>
+                    <p>${esc(value)}</p>
+                </div>
+            `;
+        }
+    });
+
+    if(data.skills.length) {
+        sidebar += '<h2>SKILLS</h2><ul>';
+        data.skills.forEach(skill => sidebar += `<li>${esc(skill)}</li>`);
+        sidebar += '</ul>';
+    }
+
+    if(data.languages.length) {
+        sidebar += '<h2>LANGUAGES</h2>';
+        data.languages.forEach(l => {
+            sidebar += `<p><b>${esc(l.name)}</b> — ${esc(l.level)}</p>`;
+        });
+    }
+
+    if(data.hobbies.length) {
+        sidebar += '<h2>HOBBIES</h2><ul>';
+        data.hobbies.forEach(h => sidebar += `<li>${esc(h)}</li>`);
+        sidebar += '</ul>';
+    }
+
+    let main = '';
+
+    function heading(title) {
+        main += `<h2>${esc(title)}</h2>`;
+    }
+
+    if(data.summary) {
+        heading('Professional Summary');
+        main += `<p>${esc(data.summary)}</p>`;
+    }
+
+    if(data.experience.length) {
+        heading('Work Experience');
+        data.experience.forEach(e => {
+            main += `
+                <div class="cv-item">
+                    <h3>${esc(e.title)}</h3>
+                    <p><b>${esc(e.company)}</b></p>
+                    <p class="cv-date">${esc(e.start)} – ${esc(e.end || 'Present')}</p>
+                    <p>${esc(e.description)}</p>
+                </div>
+            `;
+        });
+    }
+
+    if(data.education.length) {
+        heading('Education');
+        data.education.forEach(e => {
+            main += `
+                <div class="cv-item">
+                    <h3>${esc(e.degree)}</h3>
+                    <p>${esc(e.school)}</p>
+                    <p class="cv-date">${esc(e.start)} – ${esc(e.end || 'Present')}</p>
+                    <p>${esc(e.description)}</p>
+                </div>
+            `;
+        });
+    }
+
+    if(data.certificates.length) {
+        heading('Certificates');
+        data.certificates.forEach(c => {
+            main += `
+                <div class="cv-item">
+                    <h3>${esc(c.name)}</h3>
+                    <p>${esc(c.issuer)}</p>
+                    <p class="cv-date">${esc(c.date)}</p>
+                </div>
+            `;
+        });
+    }
+
+    if(data.projects.length) {
+        heading('Projects');
+        data.projects.forEach(pr => {
+            main += `
+                <div class="cv-item">
+                    <h3>${esc(pr.name)}</h3>
+                    <p>${esc(pr.description)}</p>
+                    <p>${esc(pr.link)}</p>
+                </div>
+            `;
+        });
+    }
+
+    data.custom_sections.forEach(custom => {
+        if(custom.title.trim() || custom.content.trim()) {
+            heading(custom.title || 'Custom Section');
+            main += `<div class="cv-item"><p>${esc(custom.content)}</p></div>`;
+        }
+    });
+
+    $('preview').innerHTML = `
+        <div class="cv-layout ${withPhoto ? '' : 'no-picture'}">
+            <aside class="cv-sidebar">${sidebar}</aside>
+            <main class="cv-main">${main}</main>
+        </div>
+    `;
+}
+
+/* PHOTO CONTROLS */
+
+document.querySelectorAll('[name="photoMode"]').forEach(radio => {
+    radio.addEventListener('change', e => {
+        data.photo_mode = e.target.value;
+        updatePreview();
+    });
+});
+
+$('photoInput').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if(!file) return;
+
+    if(!file.type.startsWith('image/')) {
+        alert('Please select an image file.');
+        return;
+    }
+
+    if(file.size > 2 * 1024 * 1024) {
+        alert('Please choose an image smaller than 2 MB.');
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+        data.personal.photo = reader.result;
+        data.photo_mode = 'with';
+        document.querySelector('[name="photoMode"][value="with"]').checked = true;
+        updatePreview();
+    };
+    reader.readAsDataURL(file);
+});
+
+$('removePhoto').addEventListener('click', () => {
+    data.personal.photo = '';
+    data.photo_mode = 'without';
+    document.querySelector('[name="photoMode"][value="without"]').checked = true;
+    $('photoInput').value = '';
+    updatePreview();
+});
+
+/* SAVE CV */
+
+$('saveBtn').addEventListener('click', async () => {
+    const button = $('saveBtn');
+    const status = $('status');
+
+    button.disabled = true;
+    button.textContent = 'Saving...';
+    status.textContent = '';
+
+    try {
+        const url = CV_ID ? `/save-cv/${CV_ID}` : '/create-cv';
+
+        const response = await fetch(url, {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if(!response.ok) {
+            throw new Error(result.message || 'Unable to save CV.');
+        }
+
+        if(result.id && !CV_ID) {
+            window.location.href = `/edit-cv/${result.id}`;
+            return;
+        }
+
+        status.textContent = 'CV saved successfully!';
+        status.style.color = 'green';
+
+    } catch(error) {
+        status.textContent = error.message;
+        status.style.color = 'red';
+    } finally {
+        button.disabled = false;
+        button.textContent = 'Save CV';
+    }
+});
+
+renderEditor();
+</script>
+
+{% endblock %}

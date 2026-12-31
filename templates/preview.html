@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}CV Preview | CV Maker{% endblock %}
+{% block content %}
+<div class="dashboard">
+  <div class="dashboard-header">
+    <div><p class="tagline">YOUR RESUME</p><h1>CV Preview</h1></div>
+    <div>
+      <a href="/edit-cv/{{ cv.id }}" class="primary-btn">Edit</a>
+      <a href="/download-pdf/{{ cv.id }}" class="primary-btn">Download PDF</a>
+      <a href="/dashboard" class="primary-btn">Dashboard</a>
+    </div>
+  </div>
+  <div class="cv-preview">
+    {% set d = cv.data or {} %}
+    {% set p = d.get("personal", {}) %}
+    <h1>{{ p.get("first_name","") }} {{ p.get("last_name","") }}</h1>
+    <h3>{{ p.get("job_title","") }}</h3>
+    <p>{{ p.get("email","") }} | {{ p.get("phone","") }} | {{ p.get("address","") }} {{ p.get("city","") }} {{ p.get("postal","") }}</p>
+    {% if p.get("website") or p.get("linkedin") %}<p>{{ p.get("website","") }} | {{ p.get("linkedin","") }}</p>{% endif %}
+    {% if d.get("summary") %}<h2>PROFESSIONAL SUMMARY</h2><p>{{ d.get("summary") }}</p>{% endif %}
+    {% if d.get("experience") %}<h2>WORK EXPERIENCE</h2>{% for e in d.get("experience",[]) %}<p><b>{{ e.get("title","") }}</b> — {{ e.get("company","") }}</p><p>{{ e.get("start","") }} - {{ e.get("end","") or "Present" }} | {{ e.get("location","") }}</p><p>{{ e.get("description","") }}</p>{% endfor %}{% endif %}
+    {% if d.get("education") %}<h2>EDUCATION</h2>{% for e in d.get("education",[]) %}<p><b>{{ e.get("degree","") }}</b> — {{ e.get("school","") }}</p><p>{{ e.get("start","") }} - {{ e.get("end","") }} | {{ e.get("location","") }}</p><p>{{ e.get("description","") }}</p>{% endfor %}{% endif %}
+    {% if d.get("skills") %}<h2>SKILLS</h2><p>{{ d.get("skills",[])|join(", ") }}</p>{% endif %}
+    {% if d.get("languages") %}<h2>LANGUAGES</h2>{% for l in d.get("languages",[]) %}<p>{{ l.get("name","") }} — {{ l.get("level","") }}</p>{% endfor %}{% endif %}
+    {% if d.get("certificates") %}<h2>CERTIFICATES</h2>{% for c in d.get("certificates",[]) %}<p>{{ c.get("name","") }} ({{ c.get("issuer","") }}, {{ c.get("date","") }})</p>{% endfor %}{% endif %}
+    {% if d.get("projects") %}<h2>PROJECTS</h2>{% for pr in d.get("projects",[]) %}<p><b>{{ pr.get("name","") }}</b></p><p>{{ pr.get("description","") }}</p><p>{{ pr.get("link","") }}</p>{% endfor %}{% endif %}
+    {% if d.get("hobbies") %}<h2>HOBBIES</h2><p>{{ d.get("hobbies",[])|join(", ") }}</p>{% endif %}
+    {% if d.get("references") %}<h2>REFERENCES</h2>{% for r in d.get("references",[]) %}<p>{{ r.get("name","") }} — {{ r.get("title","") }}, {{ r.get("company","") }}</p><p>{{ r.get("email","") }} | {{ r.get("phone","") }}</p>{% endfor %}{% endif %}
+    {% for c in d.get("custom",[]) %}<h2>{{ c.get("title","CUSTOM")|upper }}</h2><p>{{ c.get("content","") }}</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

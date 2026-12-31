@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CV Maker{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <div class="dashboard-header">
+        <div>
+            <p class="tagline">YOUR PERSONAL WORKSPACE</p>
+            <h1>Welcome, {{ user.name }}!</h1>
+            <p>Manage your resumes and build your professional future.</p>
+        </div>
+
+        <a href="/create-cv" class="primary-btn">
+            + Create New CV
+        </a>
+    </div>
+
+    <div class="dashboard-content">
+
+        <h2>My Resumes</h2>
+
+        {% if cvs %}
+
+        {% for cv in cvs %}
+
+        <div class="empty-state">
+            <h3>{{ cv.title }}</h3>
+            <p>{{ cv.data.get("job_title", "") }}</p>
+            <p>{{ cv.data.get("email", "") }}</p>
+            <a href="/edit-cv/{{ cv.id }}" class="primary-btn">
+                Edit
+            </a>
+            <a href="/preview/{{ cv.id }}" class="primary-btn">
+                Preview
+            </a>
+            <a href="/download-pdf/{{ cv.id }}" class="primary-btn">
+                PDF
+            </a>
+            <form method="POST" action="/duplicate-cv/{{ cv.id }}" style="display:inline">
+                <button type="submit" class="primary-btn">Duplicate</button>
+            </form>
+            <form method="POST" action="/delete-cv/{{ cv.id }}" style="display:inline" onsubmit="return confirm('Delete this CV?')">
+                <button type="submit" class="primary-btn" style="background:#dc2626">Delete</button>
+            </form>
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <div class="empty-state">
+            <h3>No CVs Created Yet</h3>
+            <p>Your created resumes will appear here.</p>
+
+            <a href="/create-cv" class="primary-btn">
+                Create Your First CV
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}
