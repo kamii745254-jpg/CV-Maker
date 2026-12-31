@@ -7,10 +7,9 @@ from routes.auth import auth
 from routes.main import main
 from routes.cv import cv
 
-if os.environ.get("VERCEL"):
-    app = Flask(__name__, instance_path="/tmp/cv-maker-instance")
-else:
-    app = Flask(__name__)
+instance_path = "/tmp/cv-maker-instance" if os.environ.get("VERCEL") else None
+
+app = Flask(__name__, instance_path=instance_path)
 
 os.makedirs(app.instance_path, exist_ok=True)
 
